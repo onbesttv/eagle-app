@@ -10,8 +10,8 @@ android {
         applicationId = "com.example.myapplication"
         minSdk = 21
         targetSdk = 35
-        versionCode = 94
-        versionName = "9.4"
+        versionCode = 95
+        versionName = "9.5"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -37,8 +37,8 @@ android {
         create("dream") {
             dimension = "reseller"
             applicationId = "com.redon.tv"
-            versionCode = 111
-            versionName = "3.41"
+            versionCode = 112
+            versionName = "3.43"
             resValue("string", "app_name", "RedOn")
             resValue("string", "reseller_id", "dream")
         }
@@ -46,8 +46,8 @@ android {
         create("tv_fabio") {
             dimension = "reseller"
             applicationId = "com.eagle.tv_fabio"
-            versionCode = 92
-            versionName = "9.2"
+            versionCode = 93
+            versionName = "9.5"
             resValue("string", "app_name", "Fpinto TV")
             resValue("string", "reseller_id", "tv_fabio")
         }
@@ -55,8 +55,8 @@ android {
         create("pereira_tv") {
             dimension = "reseller"
             applicationId = "com.eagle.pereira_tv"
-            versionCode = 54
-            versionName = "5.9"
+            versionCode = 55
+            versionName = "9.5"
             resValue("string", "app_name", "PereiraTV")
             resValue("string", "reseller_id", "pereira_tv")
         }
@@ -64,8 +64,8 @@ android {
         create("godinho_tv") {
             dimension = "reseller"
             applicationId = "com.eagle.godinho_tv"
-            versionCode = 60
-            versionName = "6.4"
+            versionCode = 61
+            versionName = "9.5"
             resValue("string", "app_name", "GodinhoTV")
             resValue("string", "reseller_id", "godinho_tv")
         }
@@ -73,8 +73,8 @@ android {
         create("tv_joker") {
             dimension = "reseller"
             applicationId = "com.eagle.tv_joker"
-            versionCode = 24
-            versionName = "3.3"
+            versionCode = 25
+            versionName = "3.43"
             resValue("string", "app_name", "TV do Joker")
             resValue("string", "reseller_id", "joker")
         }
@@ -82,8 +82,8 @@ android {
         create("play_tv") {
             dimension = "reseller"
             applicationId = "com.eagle.playtv"
-            versionCode = 82
-            versionName = "8.2"
+            versionCode = 83
+            versionName = "9.5"
             resValue("string", "app_name", "PlayTV")
             resValue("string", "reseller_id", "suporte24")
         }
@@ -91,8 +91,8 @@ android {
         create("appstreamplay") {
             dimension = "reseller"
             applicationId = "com.streamplay.tv"
-            versionCode = 10
-            versionName = "1.0"
+            versionCode = 11
+            versionName = "3.43"
             resValue("string", "app_name", "StreamPlay")
             resValue("string", "reseller_id", "streamplay")
         }

@@ -10,11 +10,17 @@ object IptvServiceConfig {
 
     fun getUserAgent(context: Context): String {
         val reseller = RemotePanelManager.getResellerId(context)
-        return if (reseller.equals("eagle_tv", ignoreCase = true) ||
+        if (reseller.equals("eagle_tv", ignoreCase = true) ||
             context.packageName.equals("com.eagle.tv", ignoreCase = true)
         ) {
-            "EagleTv"
-        } else {
+            return "EagleTv"
+        }
+        return try {
+            val appName = context.getString(R.string.app_name)
+                .replace(Regex("\\s+"), "")
+                .trim()
+            if (appName.isNotBlank()) appName else DEFAULT_USER_AGENT
+        } catch (_: Exception) {
             DEFAULT_USER_AGENT
         }
     }
