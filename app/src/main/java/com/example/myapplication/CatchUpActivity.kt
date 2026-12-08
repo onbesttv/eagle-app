@@ -96,7 +96,7 @@ class CatchUpActivity : BaseActivity() {
     private fun carregarCanaisComArquivo() {
         mostrarLoading("A procurar canais com Catch Up…")
         val url = "$baseUrl/player_api.php?username=$user&password=$pass&action=get_live_streams"
-        val request = Request.Builder().url(url).header("User-Agent", "IPTVSmartersPro/3.1.5").build()
+        val request = Request.Builder().url(url).header("User-Agent", IptvServiceConfig.getUserAgent(this@CatchUpActivity)).build()
         client.newCall(request).enqueue(object : Callback {
             override fun onFailure(call: Call, e: IOException) {
                 runOnUiThread {
@@ -258,7 +258,7 @@ class CatchUpActivity : BaseActivity() {
         emptyMessage.visibility = View.GONE
         rvPrograms.adapter = null
         val url = "$baseUrl/player_api.php?username=$user&password=$pass&action=get_simple_data_table&stream_id=${channel.streamId}"
-        val request = Request.Builder().url(url).header("User-Agent", "IPTVSmartersPro/3.1.5").build()
+        val request = Request.Builder().url(url).header("User-Agent", IptvServiceConfig.getUserAgent(this@CatchUpActivity)).build()
         client.newCall(request).enqueue(object : Callback {
             override fun onFailure(call: Call, e: IOException) {
                 runOnUiThread {

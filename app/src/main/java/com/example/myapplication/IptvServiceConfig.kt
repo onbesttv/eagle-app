@@ -6,6 +6,18 @@ import android.content.Context
 object IptvServiceConfig {
     const val BEST = "best"
     const val BEST2 = "best2"
+    const val DEFAULT_USER_AGENT = "IPTVSmartersPro/3.1.5"
+
+    fun getUserAgent(context: Context): String {
+        val reseller = RemotePanelManager.getResellerId(context)
+        return if (reseller.equals("eagle_tv", ignoreCase = true) ||
+            context.packageName.equals("com.eagle.tv", ignoreCase = true)
+        ) {
+            "EagleTv"
+        } else {
+            DEFAULT_USER_AGENT
+        }
+    }
 
     fun displayName(serviceId: String): String {
         return if (serviceId == BEST2) "Templarios" else "StreamPlay"

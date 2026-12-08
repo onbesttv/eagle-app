@@ -123,7 +123,7 @@ class EpgActivity : BaseActivity() {
 
     private fun carregarCategorias() {
         val url = "$baseUrl/player_api.php?username=$user&password=$pass&action=get_live_categories"
-        val req = Request.Builder().url(url).header("User-Agent", "IPTVSmartersPro/3.1.5").build()
+        val req = Request.Builder().url(url).header("User-Agent", IptvServiceConfig.getUserAgent(this@EpgActivity)).build()
 
         client.newCall(req).enqueue(object : Callback {
             override fun onFailure(call: Call, e: IOException) {
@@ -166,7 +166,7 @@ class EpgActivity : BaseActivity() {
 
     private fun carregarCanais(catId: String) {
         val url = "$baseUrl/player_api.php?username=$user&password=$pass&action=get_live_streams&category_id=$catId"
-        val req = Request.Builder().url(url).header("User-Agent", "IPTVSmartersPro/3.1.5").build()
+        val req = Request.Builder().url(url).header("User-Agent", IptvServiceConfig.getUserAgent(this@EpgActivity)).build()
 
         client.newCall(req).enqueue(object : Callback {
             override fun onFailure(call: Call, e: IOException) {}
@@ -200,7 +200,7 @@ class EpgActivity : BaseActivity() {
         rvPrograms.adapter = null
 
         val url = "$baseUrl/player_api.php?username=$user&password=$pass&action=get_simple_data_table&stream_id=$streamId"
-        val req = Request.Builder().url(url).header("User-Agent", "IPTVSmartersPro/3.1.5").build()
+        val req = Request.Builder().url(url).header("User-Agent", IptvServiceConfig.getUserAgent(this@EpgActivity)).build()
 
         client.newCall(req).enqueue(object : Callback {
             override fun onFailure(call: Call, e: IOException) {

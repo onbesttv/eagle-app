@@ -81,7 +81,7 @@ object AccountExpirationAlert {
         // 2. Consultar o servidor em segundo plano para obter sempre o valor mais recente
         val baseUrl = IptvServiceConfig.baseUrl(activity)
         val url = "$baseUrl/player_api.php?username=${android.net.Uri.encode(user)}&password=${android.net.Uri.encode(pass)}"
-        val req = Request.Builder().url(url).header("User-Agent", "IPTVSmartersPro/3.1.5").build()
+        val req = Request.Builder().url(url).header("User-Agent", IptvServiceConfig.getUserAgent(activity)).build()
 
         client.newCall(req).enqueue(object : Callback {
             override fun onFailure(call: Call, e: IOException) {}

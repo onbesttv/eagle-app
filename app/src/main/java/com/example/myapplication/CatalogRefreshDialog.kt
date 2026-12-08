@@ -98,6 +98,7 @@ object CatalogRefreshDialog {
             IptvServiceConfig.baseUrl(activity),
             username,
             password,
+            userAgent = IptvServiceConfig.getUserAgent(activity),
             onProgress = { message -> activity.runOnUiThread {
                 if (dialog.isShowing && !finished) {
                     progressText.text = message

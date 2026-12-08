@@ -470,7 +470,7 @@ class LiveTvActivity : BaseActivity() {
         tvEpgBadge.visibility = View.GONE
 
         val url = "$baseUrl/player_api.php?username=$user&password=$pass&action=get_short_epg&stream_id=$streamId&limit=4"
-        val req = Request.Builder().url(url).header("User-Agent", "IPTVSmartersPro/3.1.5").build()
+        val req = Request.Builder().url(url).header("User-Agent", IptvServiceConfig.getUserAgent(this@LiveTvActivity)).build()
 
         client.newCall(req).enqueue(object : Callback {
             override fun onFailure(call: Call, e: IOException) {
@@ -588,7 +588,7 @@ class LiveTvActivity : BaseActivity() {
 
     private fun carregarCategorias() {
         val url = "$baseUrl/player_api.php?username=$user&password=$pass&action=get_live_categories"
-        val req = Request.Builder().url(url).header("User-Agent", "IPTVSmartersPro/3.1.5").build()
+        val req = Request.Builder().url(url).header("User-Agent", IptvServiceConfig.getUserAgent(this@LiveTvActivity)).build()
 
         client.newCall(req).enqueue(object : Callback {
             override fun onFailure(call: Call, e: IOException) {
@@ -659,7 +659,7 @@ class LiveTvActivity : BaseActivity() {
 
     private fun carregarContadoresELocalizarCanal(categorias: List<LiveCategory>, targetChannelName: String) {
         val url = "$baseUrl/player_api.php?username=$user&password=$pass&action=get_live_streams"
-        val req = Request.Builder().url(url).header("User-Agent", "IPTVSmartersPro/3.1.5").build()
+        val req = Request.Builder().url(url).header("User-Agent", IptvServiceConfig.getUserAgent(this@LiveTvActivity)).build()
         client.newCall(req).enqueue(object : Callback {
             override fun onFailure(call: Call, e: IOException) {
                 runOnUiThread {
@@ -727,7 +727,7 @@ class LiveTvActivity : BaseActivity() {
 
     private fun carregarContadoresLive() {
         val url = "$baseUrl/player_api.php?username=$user&password=$pass&action=get_live_streams"
-        val req = Request.Builder().url(url).header("User-Agent", "IPTVSmartersPro/3.1.5").build()
+        val req = Request.Builder().url(url).header("User-Agent", IptvServiceConfig.getUserAgent(this@LiveTvActivity)).build()
         client.newCall(req).enqueue(object : Callback {
             override fun onFailure(call: Call, e: IOException) {}
             override fun onResponse(call: Call, response: Response) {
@@ -764,7 +764,7 @@ class LiveTvActivity : BaseActivity() {
     private fun carregarCanaisDaCategoria(catId: String, iniciarReproducao: Boolean = false, targetStreamId: Int = -1, focarAposCarregar: Boolean = false) {
         val requestId = ++categoryLoadRequestId
         val url = "$baseUrl/player_api.php?username=$user&password=$pass&action=get_live_streams&category_id=$catId"
-        val req = Request.Builder().url(url).header("User-Agent", "IPTVSmartersPro/3.1.5").build()
+        val req = Request.Builder().url(url).header("User-Agent", IptvServiceConfig.getUserAgent(this@LiveTvActivity)).build()
 
         client.newCall(req).enqueue(object : Callback {
             override fun onFailure(call: Call, e: IOException) {

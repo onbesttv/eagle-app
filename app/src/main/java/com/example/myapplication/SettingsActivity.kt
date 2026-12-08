@@ -270,7 +270,7 @@ class SettingsActivity : BaseActivity() {
         val pass = login.getString("SAVED_PASS", "").orEmpty()
         val request = Request.Builder()
             .url("$baseUrl/player_api.php?username=${android.net.Uri.encode(user)}&password=${android.net.Uri.encode(pass)}")
-            .header("User-Agent", "IPTVSmartersPro/3.1.5")
+            .header("User-Agent", IptvServiceConfig.getUserAgent(this@SettingsActivity))
             .build()
         http.newCall(request).enqueue(object : okhttp3.Callback {
             override fun onFailure(call: okhttp3.Call, e: java.io.IOException) {

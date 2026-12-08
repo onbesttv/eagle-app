@@ -43,6 +43,7 @@ object ServiceCatalogUpdater {
         baseUrl: String,
         username: String,
         password: String,
+        userAgent: String = IptvServiceConfig.DEFAULT_USER_AGENT,
         onProgress: (String) -> Unit,
         onComplete: (ServiceRefreshResult) -> Unit,
         onItemStart: (String) -> Unit = {},
@@ -66,7 +67,7 @@ object ServiceCatalogUpdater {
                 val url = "$baseUrl/player_api.php?username=${Uri.encode(username)}&password=${Uri.encode(password)}&action=$action"
                 var returnedCount: Int? = null
                 try {
-                    client.newCall(Request.Builder().url(url).header("User-Agent", "IPTVSmartersPro/3.1.5").build())
+                    client.newCall(Request.Builder().url(url).header("User-Agent", userAgent).build())
                         .execute().use { response ->
                             val body = response.body?.string().orEmpty()
                             if (response.isSuccessful) {

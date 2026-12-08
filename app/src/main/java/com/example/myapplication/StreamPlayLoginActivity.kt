@@ -224,7 +224,7 @@ class StreamPlayLoginActivity : BaseActivity() {
         val url = "$targetDns/player_api.php?username=${android.net.Uri.encode(username)}&password=${android.net.Uri.encode(password)}"
         val request = Request.Builder()
             .url(url)
-            .header("User-Agent", "IPTVSmartersPro/3.1.5")
+            .header("User-Agent", IptvServiceConfig.getUserAgent(this@StreamPlayLoginActivity))
             .build()
 
         client.newCall(request).enqueue(object : Callback {

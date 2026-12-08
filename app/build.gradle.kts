@@ -28,8 +28,8 @@ android {
         create("eagle_tv") {
             dimension = "reseller"
             applicationId = "com.eagle.tv"
-            versionCode = 111
-            versionName = "3.40"
+            versionCode = 112
+            versionName = "3.42"
             resValue("string", "app_name", "Eagle TV")
             resValue("string", "reseller_id", "eagle_tv")
         }
@@ -37,8 +37,8 @@ android {
         create("dream") {
             dimension = "reseller"
             applicationId = "com.redon.tv"
-            versionCode = 109
-            versionName = "3.39"
+            versionCode = 111
+            versionName = "3.41"
             resValue("string", "app_name", "RedOn")
             resValue("string", "reseller_id", "dream")
         }

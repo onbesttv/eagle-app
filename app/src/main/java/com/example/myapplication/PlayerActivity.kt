@@ -120,7 +120,7 @@ class PlayerActivity : BaseActivity() {
 
     private fun carregarCanaisDaCategoria(catId: String) {
         val url = "$baseUrl/player_api.php?username=$user&password=$pass&action=get_live_streams&category_id=$catId"
-        val req = Request.Builder().url(url).header("User-Agent", "IPTVSmartersPro/3.1.5").build()
+        val req = Request.Builder().url(url).header("User-Agent", IptvServiceConfig.getUserAgent(this@PlayerActivity)).build()
 
         client.newCall(req).enqueue(object : Callback {
             override fun onFailure(call: Call, e: IOException) {}

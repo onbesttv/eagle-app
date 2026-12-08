@@ -182,7 +182,7 @@ class SeriesActivity : BaseActivity() {
 
     private fun carregarCategoriasSeries() {
         val url = "$baseUrl/player_api.php?username=$user&password=$pass&action=get_series_categories"
-        val req = Request.Builder().url(url).header("User-Agent", "IPTVSmartersPro/3.1.5").build()
+        val req = Request.Builder().url(url).header("User-Agent", IptvServiceConfig.getUserAgent(this@SeriesActivity)).build()
 
         client.newCall(req).enqueue(object : Callback {
             override fun onFailure(call: Call, e: IOException) {
@@ -254,7 +254,7 @@ class SeriesActivity : BaseActivity() {
         if (isFetchingAllSeries) return
         isFetchingAllSeries = true
         val url = "$baseUrl/player_api.php?username=$user&password=$pass&action=get_series"
-        val req = Request.Builder().url(url).header("User-Agent", "IPTVSmartersPro/3.1.5").build()
+        val req = Request.Builder().url(url).header("User-Agent", IptvServiceConfig.getUserAgent(this@SeriesActivity)).build()
         client.newCall(req).enqueue(object : Callback {
             override fun onFailure(call: Call, e: IOException) {
                 isFetchingAllSeries = false
@@ -373,7 +373,7 @@ class SeriesActivity : BaseActivity() {
             aplicarFiltroPesquisa()
         } else {
             val url = "$baseUrl/player_api.php?username=$user&password=$pass&action=get_series"
-            val req = Request.Builder().url(url).header("User-Agent", "IPTVSmartersPro/3.1.5").build()
+            val req = Request.Builder().url(url).header("User-Agent", IptvServiceConfig.getUserAgent(this@SeriesActivity)).build()
             client.newCall(req).enqueue(object : Callback {
                 override fun onFailure(call: Call, e: IOException) {
                     runOnUiThread {
@@ -441,7 +441,7 @@ class SeriesActivity : BaseActivity() {
         } else {
             // Se ainda não estiver em cache, vai buscar a lista geral da API
             val url = "$baseUrl/player_api.php?username=$user&password=$pass&action=get_series"
-            val req = Request.Builder().url(url).header("User-Agent", "IPTVSmartersPro/3.1.5").build()
+            val req = Request.Builder().url(url).header("User-Agent", IptvServiceConfig.getUserAgent(this@SeriesActivity)).build()
 
             client.newCall(req).enqueue(object : Callback {
                 override fun onFailure(call: Call, e: IOException) {}
@@ -468,7 +468,7 @@ class SeriesActivity : BaseActivity() {
 
     private fun carregarSeriesDaCategoria(catId: String) {
         val url = "$baseUrl/player_api.php?username=$user&password=$pass&action=get_series&category_id=$catId"
-        val req = Request.Builder().url(url).header("User-Agent", "IPTVSmartersPro/3.1.5").build()
+        val req = Request.Builder().url(url).header("User-Agent", IptvServiceConfig.getUserAgent(this@SeriesActivity)).build()
 
         client.newCall(req).enqueue(object : Callback {
             override fun onFailure(call: Call, e: IOException) {}

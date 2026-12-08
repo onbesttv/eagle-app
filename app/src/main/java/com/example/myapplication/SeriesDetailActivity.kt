@@ -135,7 +135,7 @@ class SeriesDetailActivity : BaseActivity() {
 
     private fun carregarDetalhesSerie(seriesId: Int) {
         val url = "$baseUrl/player_api.php?username=$user&password=$pass&action=get_series_info&series_id=$seriesId"
-        val req = Request.Builder().url(url).header("User-Agent", "IPTVSmartersPro/3.1.5").build()
+        val req = Request.Builder().url(url).header("User-Agent", IptvServiceConfig.getUserAgent(this@SeriesDetailActivity)).build()
 
         client.newCall(req).enqueue(object : Callback {
             override fun onFailure(call: Call, e: IOException) {

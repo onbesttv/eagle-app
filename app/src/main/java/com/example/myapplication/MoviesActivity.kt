@@ -209,7 +209,7 @@ class MoviesActivity : BaseActivity() {
 
     private fun carregarCategoriasFilmes() {
         val url = "$BASE_URL/player_api.php?username=$user&password=$pass&action=get_vod_categories"
-        val req = Request.Builder().url(url).header("User-Agent", "IPTVSmartersPro/3.1.5").build()
+        val req = Request.Builder().url(url).header("User-Agent", IptvServiceConfig.getUserAgent(this@MoviesActivity)).build()
 
         client.newCall(req).enqueue(object : Callback {
             override fun onFailure(call: Call, e: IOException) {
@@ -280,7 +280,7 @@ class MoviesActivity : BaseActivity() {
         if (isFetchingAllMovies) return
         isFetchingAllMovies = true
         val url = "$BASE_URL/player_api.php?username=$user&password=$pass&action=get_vod_streams"
-        val req = Request.Builder().url(url).header("User-Agent", "IPTVSmartersPro/3.1.5").build()
+        val req = Request.Builder().url(url).header("User-Agent", IptvServiceConfig.getUserAgent(this@MoviesActivity)).build()
         client.newCall(req).enqueue(object : Callback {
             override fun onFailure(call: Call, e: IOException) {
                 isFetchingAllMovies = false
@@ -401,7 +401,7 @@ class MoviesActivity : BaseActivity() {
             aplicarFiltroEOrdenacao()
         } else {
             val url = "$BASE_URL/player_api.php?username=$user&password=$pass&action=get_vod_streams"
-            val req = Request.Builder().url(url).header("User-Agent", "IPTVSmartersPro/3.1.5").build()
+            val req = Request.Builder().url(url).header("User-Agent", IptvServiceConfig.getUserAgent(this@MoviesActivity)).build()
             client.newCall(req).enqueue(object : Callback {
                 override fun onFailure(call: Call, e: IOException) {
                     runOnUiThread {
@@ -465,7 +465,7 @@ class MoviesActivity : BaseActivity() {
         } else {
             // Busca o catálogo geral para preencher a cache caso o utilizador entre logo em favoritos
             val url = "$BASE_URL/player_api.php?username=$user&password=$pass&action=get_vod_streams"
-            val req = Request.Builder().url(url).header("User-Agent", "IPTVSmartersPro/3.1.5").build()
+            val req = Request.Builder().url(url).header("User-Agent", IptvServiceConfig.getUserAgent(this@MoviesActivity)).build()
 
             client.newCall(req).enqueue(object : Callback {
                 override fun onFailure(call: Call, e: IOException) {}
@@ -513,7 +513,7 @@ class MoviesActivity : BaseActivity() {
             aplicarFiltroEOrdenacao()
         } else {
             val url = "$BASE_URL/player_api.php?username=$user&password=$pass&action=get_vod_streams"
-            val req = Request.Builder().url(url).header("User-Agent", "IPTVSmartersPro/3.1.5").build()
+            val req = Request.Builder().url(url).header("User-Agent", IptvServiceConfig.getUserAgent(this@MoviesActivity)).build()
 
             client.newCall(req).enqueue(object : Callback {
                 override fun onFailure(call: Call, e: IOException) {}
@@ -540,7 +540,7 @@ class MoviesActivity : BaseActivity() {
 
     private fun carregarFilmesDaCategoria(catId: String) {
         val url = "$BASE_URL/player_api.php?username=$user&password=$pass&action=get_vod_streams&category_id=$catId"
-        val req = Request.Builder().url(url).header("User-Agent", "IPTVSmartersPro/3.1.5").build()
+        val req = Request.Builder().url(url).header("User-Agent", IptvServiceConfig.getUserAgent(this@MoviesActivity)).build()
 
         client.newCall(req).enqueue(object : Callback {
             override fun onFailure(call: Call, e: IOException) {}

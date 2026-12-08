@@ -2021,7 +2021,7 @@ class EagleTvActivity : BaseActivity() {
             return
         }
         val url = "$baseUrl/player_api.php?username=$user&password=$pass&action=get_live_categories"
-        val req = Request.Builder().url(url).header("User-Agent", "IPTVSmartersPro/3.1.5").build()
+        val req = Request.Builder().url(url).header("User-Agent", IptvServiceConfig.getUserAgent(this@EagleTvActivity)).build()
 
         client.newCall(req).enqueue(object : Callback {
             override fun onFailure(call: Call, e: IOException) {
@@ -2119,7 +2119,7 @@ class EagleTvActivity : BaseActivity() {
 
     private fun carregarTodosCanaisEmCache() {
         val url = "$baseUrl/player_api.php?username=$user&password=$pass&action=get_live_streams"
-        val req = Request.Builder().url(url).header("User-Agent", "IPTVSmartersPro/3.1.5").build()
+        val req = Request.Builder().url(url).header("User-Agent", IptvServiceConfig.getUserAgent(this@EagleTvActivity)).build()
         client.newCall(req).enqueue(object : Callback {
             override fun onFailure(call: Call, e: IOException) {}
             override fun onResponse(call: Call, response: Response) {
@@ -2212,7 +2212,7 @@ class EagleTvActivity : BaseActivity() {
             }
             else -> {
                 val url = "$baseUrl/player_api.php?username=$user&password=$pass&action=get_live_streams&category_id=$groupId"
-                val req = Request.Builder().url(url).header("User-Agent", "IPTVSmartersPro/3.1.5").build()
+                val req = Request.Builder().url(url).header("User-Agent", IptvServiceConfig.getUserAgent(this@EagleTvActivity)).build()
                 client.newCall(req).enqueue(object : Callback {
                     override fun onFailure(call: Call, e: IOException) {
                         focarConteudoAoCarregar = false
@@ -2235,7 +2235,7 @@ class EagleTvActivity : BaseActivity() {
 
     private fun carregarTodosEFiltrar(filtro: (List<LiveStream>) -> List<LiveStream>) {
         val url = "$baseUrl/player_api.php?username=$user&password=$pass&action=get_live_streams"
-        val req = Request.Builder().url(url).header("User-Agent", "IPTVSmartersPro/3.1.5").build()
+        val req = Request.Builder().url(url).header("User-Agent", IptvServiceConfig.getUserAgent(this@EagleTvActivity)).build()
         client.newCall(req).enqueue(object : Callback {
             override fun onFailure(call: Call, e: IOException) {}
             override fun onResponse(call: Call, response: Response) {
@@ -2481,7 +2481,7 @@ class EagleTvActivity : BaseActivity() {
         }
 
         val url = "$baseUrl/player_api.php?username=$user&password=$pass&action=get_short_epg&stream_id=$streamId&limit=2"
-        val req = Request.Builder().url(url).header("User-Agent", "IPTVSmartersPro/3.1.5").build()
+        val req = Request.Builder().url(url).header("User-Agent", IptvServiceConfig.getUserAgent(this@EagleTvActivity)).build()
         client.newCall(req).enqueue(object : Callback {
             override fun onFailure(call: Call, e: IOException) {
                 pendingInlineEpgRequests.remove(streamId)
@@ -2530,7 +2530,7 @@ class EagleTvActivity : BaseActivity() {
         tvChannelScheduleHeader.text = "GUIA: ${canal.name.uppercase(Locale.getDefault())}"
 
         val url = "$baseUrl/player_api.php?username=$user&password=$pass&action=get_simple_data_table&stream_id=${canal.streamId}"
-        val req = Request.Builder().url(url).header("User-Agent", "IPTVSmartersPro/3.1.5").build()
+        val req = Request.Builder().url(url).header("User-Agent", IptvServiceConfig.getUserAgent(this@EagleTvActivity)).build()
 
         client.newCall(req).enqueue(object : Callback {
             override fun onFailure(call: Call, e: IOException) {}
@@ -2782,7 +2782,7 @@ class EagleTvActivity : BaseActivity() {
             val pending = java.util.concurrent.atomic.AtomicInteger(targetCats.size)
             for (cat in targetCats) {
                 val url = "$baseUrl/player_api.php?username=$user&password=$pass&action=get_vod_streams&category_id=${cat.categoryId}"
-                val req = Request.Builder().url(url).header("User-Agent", "IPTVSmartersPro/3.1.5").build()
+                val req = Request.Builder().url(url).header("User-Agent", IptvServiceConfig.getUserAgent(this@EagleTvActivity)).build()
                 client.newCall(req).enqueue(object : Callback {
                     override fun onFailure(call: Call, e: IOException) {
                         checkDone()
@@ -2843,7 +2843,7 @@ class EagleTvActivity : BaseActivity() {
                 if (currentCount <= 0) {
                     try {
                         val url = "$baseUrl/player_api.php?username=$user&password=$pass&action=get_vod_streams&category_id=${cat.categoryId}"
-                        val req = Request.Builder().url(url).header("User-Agent", "IPTVSmartersPro/3.1.5").build()
+                        val req = Request.Builder().url(url).header("User-Agent", IptvServiceConfig.getUserAgent(this@EagleTvActivity)).build()
                         val resp = client.newCall(req).execute()
                         val json = resp.body?.string().orEmpty()
                         if (resp.isSuccessful && json.trimStart().startsWith("[")) {
@@ -2884,7 +2884,7 @@ class EagleTvActivity : BaseActivity() {
 
     private fun carregarCategoriasFilmesOnline() {
         val url = "$baseUrl/player_api.php?username=$user&password=$pass&action=get_vod_categories"
-        val req = Request.Builder().url(url).header("User-Agent", "IPTVSmartersPro/3.1.5").build()
+        val req = Request.Builder().url(url).header("User-Agent", IptvServiceConfig.getUserAgent(this@EagleTvActivity)).build()
         client.newCall(req).enqueue(object : Callback {
             override fun onFailure(call: Call, e: IOException) {
                 focarConteudoAoCarregar = false
@@ -3036,7 +3036,7 @@ class EagleTvActivity : BaseActivity() {
 
             // 2. Fazer pedido à rede para atualizar a cache do servidor
             val url = "$baseUrl/player_api.php?username=$user&password=$pass&action=get_vod_streams"
-            val req = Request.Builder().url(url).header("User-Agent", "IPTVSmartersPro/3.1.5").build()
+            val req = Request.Builder().url(url).header("User-Agent", IptvServiceConfig.getUserAgent(this@EagleTvActivity)).build()
             val call = client.newCall(req)
             cacheMoviesCall = call
             call.enqueue(object : Callback {
@@ -3245,7 +3245,7 @@ class EagleTvActivity : BaseActivity() {
                 rvCatalogGrid.adapter = null
 
                 val url = "$baseUrl/player_api.php?username=$user&password=$pass&action=get_vod_streams&category_id=$catId"
-                val req = Request.Builder().url(url).header("User-Agent", "IPTVSmartersPro/3.1.5").build()
+                val req = Request.Builder().url(url).header("User-Agent", IptvServiceConfig.getUserAgent(this@EagleTvActivity)).build()
                 val call = client.newCall(req)
                 activeVodCall = call
                 call.enqueue(object : Callback {
@@ -3383,7 +3383,7 @@ class EagleTvActivity : BaseActivity() {
 
     private fun carregarCategoriasSeriesOnline() {
         val url = "$baseUrl/player_api.php?username=$user&password=$pass&action=get_series_categories"
-        val req = Request.Builder().url(url).header("User-Agent", "IPTVSmartersPro/3.1.5").build()
+        val req = Request.Builder().url(url).header("User-Agent", IptvServiceConfig.getUserAgent(this@EagleTvActivity)).build()
         client.newCall(req).enqueue(object : Callback {
             override fun onFailure(call: Call, e: IOException) {
                 focarConteudoAoCarregar = false
@@ -3513,7 +3513,7 @@ class EagleTvActivity : BaseActivity() {
 
             // 2. Fazer pedido à rede para atualizar a cache
             val url = "$baseUrl/player_api.php?username=$user&password=$pass&action=get_series"
-            val req = Request.Builder().url(url).header("User-Agent", "IPTVSmartersPro/3.1.5").build()
+            val req = Request.Builder().url(url).header("User-Agent", IptvServiceConfig.getUserAgent(this@EagleTvActivity)).build()
             val call = client.newCall(req)
             cacheSeriesCall = call
             call.enqueue(object : Callback {
@@ -3723,7 +3723,7 @@ class EagleTvActivity : BaseActivity() {
                 rvCatalogGrid.adapter = null
 
                 val url = "$baseUrl/player_api.php?username=$user&password=$pass&action=get_series&category_id=$catId"
-                val req = Request.Builder().url(url).header("User-Agent", "IPTVSmartersPro/3.1.5").build()
+                val req = Request.Builder().url(url).header("User-Agent", IptvServiceConfig.getUserAgent(this@EagleTvActivity)).build()
                 val call = client.newCall(req)
                 activeSeriesCall = call
                 call.enqueue(object : Callback {
@@ -4018,7 +4018,7 @@ class EagleTvActivity : BaseActivity() {
 
     private fun carregarInfoFilmeEmBackground(streamId: Int) {
         val url = "$baseUrl/player_api.php?username=$user&password=$pass&action=get_vod_info&vod_id=$streamId"
-        val req = Request.Builder().url(url).header("User-Agent", "IPTVSmartersPro/3.1.5").build()
+        val req = Request.Builder().url(url).header("User-Agent", IptvServiceConfig.getUserAgent(this@EagleTvActivity)).build()
         client.newCall(req).enqueue(object : Callback {
             override fun onFailure(call: Call, e: IOException) {}
             override fun onResponse(call: Call, response: Response) {
@@ -4090,7 +4090,7 @@ class EagleTvActivity : BaseActivity() {
             return
         }
         val url = "$baseUrl/player_api.php?username=$user&password=$pass&action=get_live_streams"
-        val req = Request.Builder().url(url).header("User-Agent", "IPTVSmartersPro/3.1.5").build()
+        val req = Request.Builder().url(url).header("User-Agent", IptvServiceConfig.getUserAgent(this@EagleTvActivity)).build()
         client.newCall(req).enqueue(object : Callback {
             override fun onFailure(call: Call, e: IOException) {
                 runOnUiThread { tvCatalogEmpty.text = "Não foi possível carregar os canais."; tvCatalogEmpty.visibility = View.VISIBLE }
@@ -4383,7 +4383,7 @@ class EagleTvActivity : BaseActivity() {
         )
 
         val url = "$baseUrl/player_api.php?username=$user&password=$pass&action=get_simple_data_table&stream_id=${canal.streamId}"
-        val req = Request.Builder().url(url).header("User-Agent", "IPTVSmartersPro/3.1.5").build()
+        val req = Request.Builder().url(url).header("User-Agent", IptvServiceConfig.getUserAgent(this@EagleTvActivity)).build()
         client.newCall(req).enqueue(object : Callback {
             override fun onFailure(call: Call, e: IOException) {
                 runOnUiThread {
@@ -5313,7 +5313,7 @@ class EagleTvActivity : BaseActivity() {
         }
 
         val url = "$baseUrl/player_api.php?username=$user&password=$pass"
-        val req = Request.Builder().url(url).header("User-Agent", "IPTVSmartersPro/3.1.5").build()
+        val req = Request.Builder().url(url).header("User-Agent", IptvServiceConfig.getUserAgent(this@EagleTvActivity)).build()
         val serverDisplay = IptvServiceConfig.getServiceDisplayName(this@EagleTvActivity, IptvServiceConfig.activeServiceId(this@EagleTvActivity))
 
         client.newCall(req).enqueue(object : Callback {

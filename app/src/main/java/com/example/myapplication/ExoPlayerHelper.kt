@@ -26,6 +26,7 @@ object ExoPlayerHelper {
         playerView: PlayerView? = null,
         isLiveTv: Boolean = false
     ): Pair<ExoPlayer, DefaultTrackSelector> {
+        val userAgent = IptvServiceConfig.getUserAgent(context)
         val okHttpClient = OkHttpClient.Builder()
             .connectTimeout(12, TimeUnit.SECONDS)
             .readTimeout(25, TimeUnit.SECONDS)
@@ -36,7 +37,7 @@ object ExoPlayerHelper {
             .connectionPool(ConnectionPool(10, 5, TimeUnit.MINUTES))
             .addInterceptor { chain ->
                 val req = chain.request().newBuilder()
-                    .header("User-Agent", "IPTVSmartersPro/3.1.5")
+                    .header("User-Agent", userAgent)
                     .header("Accept", "*/*")
                     .header("Connection", "keep-alive")
                     .build()
@@ -45,6 +46,7 @@ object ExoPlayerHelper {
             .build()
 
         val dataSourceFactory = OkHttpDataSource.Factory(okHttpClient)
+            .setUserAgent(userAgent)
         val mediaSourceFactory = DefaultMediaSourceFactory(context).setDataSourceFactory(dataSourceFactory)
 
         // 1. Bitrate Forçado sem Tunneling (Tunneling bloqueia decoders de hardware e causa ecrã negro em caso de queda de stream)
